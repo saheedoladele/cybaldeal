@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CyberDeal Design System - Dark theme with cyber green accents */
+
+@layer base {
+  :root {
+    /* Dark cyber theme */
+    --background: 220 13% 30%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 13% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 13% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Cyber green primary */
+    --primary: 142 76% 50%;
+    --primary-foreground: 220 13% 30%;
+
+    /* Dark secondary */
+    --secondary: 220 13% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 220 13% 12%;
+    --muted-foreground: 0 0% 65%;
+
+    /* Bright green accent */
+    --accent: 142 76% 50%;
+    --accent-foreground: 220 13% 30%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 13% 20%;
+    --input: 220 13% 15%;
+    --ring: 142 76% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom cyber colors */
+    --cyber-green: 142 76% 50%;
+    --cyber-green-glow: 142 76% 60%;
+    --cyber-dark: 220 13% 30%;
+    --cyber-darker: 220 13% 5%;
+    --cyber-gray: 220 13% 15%;
+
+    /* Gradients */
+    --gradient-cyber: linear-gradient(
+      135deg,
+      hsl(var(--cyber-green)),
+      hsl(var(--cyber-green-glow))
+    );
+    --gradient-dark: linear-gradient(
+      180deg,
+      hsl(var(--cyber-darker)),
+      hsl(var(--cyber-dark))
+    );
+
+    /* Shadows and glows */
+    --glow-cyber: 0 0 20px hsl(var(--cyber-green) / 0.3);
+    --shadow-cyber: 0 10px 30px -5px hsl(var(--cyber-green) / 0.2);
+    --shadow-dark: 0 10px 30px -10px hsl(220 13% 0% / 0.5);
+
+    /* Sidebar (keeping existing structure) */
+    --sidebar-background: 220 13% 8%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 142 76% 50%;
+    --sidebar-primary-foreground: 220 13% 8%;
+    --sidebar-accent: 220 13% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 220 13% 20%;
+    --sidebar-ring: 142 76% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--cyber-darker)),
+      hsl(var(--cyber-dark))
+    );
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--cyber-dark));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--cyber-green));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--cyber-green-glow));
+  }
+}
+
+@layer components {
+  /* Cyber button variants */
+  .btn-cyber {
+    @apply bg-gradient-to-r from-green-400 to-green-600 text-black font-bold px-6 py-3 rounded-lg;
+    @apply transition-all duration-300 hover:shadow-lg hover:scale-105;
+    box-shadow: var(--glow-cyber);
+  }
+
+  .btn-cyber:hover {
+    @apply from-green-300 to-green-500;
+    box-shadow: var(--shadow-cyber);
+  }
+
+  /* Cyber card */
+  .card-cyber {
+    @apply bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl p-6;
+    @apply transition-all duration-300 hover:border-primary/40;
+    box-shadow: var(--shadow-dark);
+  }
+
+  .card-cyber:hover {
+    @apply bg-card/70;
+    box-shadow: var(--shadow-cyber);
+  }
+
+  /* Cyber glow effect */
+  .glow-cyber {
+    box-shadow: 0 0 20px hsl(var(--cyber-green) / 0.3);
+  }
+
+  /* Text glow */
+  .text-glow {
+    text-shadow: 0 0 10px hsl(var(--cyber-green) / 0.5);
+  }
+}
